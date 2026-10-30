@@ -233,6 +233,12 @@ buffer) shows how the master does this on the air:
   retransmitted each roughly twice, for ~68 frames/s on the air. So the "at least 20 Hz" figure is a floor;
   the real rate was higher.
 
+Unlike PDP and PTP, **game-mode frames are encrypted by the Wi-Fi chip itself, not by the CPU's ad hoc
+cipher.** Watching the CPU-side cipher state during an active game-mode session shows it doesn't change at
+all while buffers flow - the chip holds the session key and runs its own counter per slot. That is why a
+game-mode frame has no counter or tag field the way a PDP/PTP frame does, and why a sniffed game-mode
+capture, unlike a PDP one, can't be decrypted from the air alone: the counter never leaves the chip.
+
 The client's own transmissions weren't reliably captured (monitor-mode sniffing is lossy), so its sending
 rate and whether it also unicasts sub-type 0 are still open.
 
