@@ -218,11 +218,23 @@ process can't find each other, and a matching session always needs a second cons
 ## Game mode on the air
 
 Game mode (see [Game mode](/docs/development/adhoc/game-mode)) uses its own network (`_G_` in the SSID) and
-its own frames (sub-type 0, encrypted with a session key). The Wi-Fi chip, not the CPU, sends the master's
-data in fixed time slots to a multicast address shared by the group, and each console receives the latest
-copy of every other member's data (this part is from JPCSP, not checked on hardware). The game only ever
-sees "the latest version" of each member's buffer; between two consoles the buffers updated at least 20
-times a second.
+its own frames (sub-type 0, encrypted with a session key). The game only ever sees "the latest version" of
+each member's buffer, and the Wi-Fi chip, not the CPU, keeps those buffers up to date in the background.
+
+A capture of two consoles in game mode (the `net/adhoc/pair/gamemodewire` test, each publishing a 256-byte
+buffer) shows how the master does this on the air:
+
+- The master sends its sub-type-0 frames **unicast to the peer**, not to a multicast or broadcast address.
+  (The often-repeated "multicast to the group" is from JPCSP; for two consoles the destination is simply
+  the one peer's MAC. Whether three or more members switch to multicast hasn't been tested.)
+- Each frame carries the member's **whole buffer** - here 256 bytes in one frame - encrypted from the first
+  byte, with no plaintext header and none of the per-frame counter and tag that PDP/PTP data frames carry.
+- The master put out about **40 distinct buffer updates a second** (the test updated at 50 Hz) and
+  retransmitted each roughly twice, for ~68 frames/s on the air. So the "at least 20 Hz" figure is a floor;
+  the real rate was higher.
+
+The client's own transmissions weren't reliably captured (monitor-mode sniffing is lossy), so its sending
+rate and whether it also unicasts sub-type 0 are still open.
 
 ## The matching protocol
 
