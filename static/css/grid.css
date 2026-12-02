@@ -157,12 +157,12 @@ With the addition of a special doc-container for docs with sidebars.
 }
 
 /* Max-width phase */
-@media only screen and (min-width: 60em) {
+@media only screen and (min-width: 68em) {
 
-    /* 960px */
+    /* 1088px */
     .container {
         width: 95%;
-        max-width: 60em;
+        max-width: 68em;
     }
 }
 
@@ -220,10 +220,10 @@ video {
 
 
 /* Max-width phase */
-@media only screen and (min-width: 60em) {
+@media only screen and (min-width: 68em) {
     .doc-container {
         width: 100%;
-        max-width: 60em;
+        max-width: 68em;
     }
 
     .doc-sidebar {
