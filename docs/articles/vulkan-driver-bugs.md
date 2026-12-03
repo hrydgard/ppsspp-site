@@ -281,6 +281,37 @@ test rejects.
 PowerVR Rogue GE8320, Vulkan 1.1.131 (driver build 1.13@5776728, Android 11, Redmi 9A). OpenGL ES on the same device
 is not affected.
 
+### Stencil-only clear after a draw faults the GPU
+
+Inside a render pass, a draw that only writes color, followed by `vkCmdClearAttachments` with only
+`VK_IMAGE_ASPECT_STENCIL_BIT`, makes the kernel driver reject the command buffer. Nothing comes back through Vulkan:
+`vkQueueSubmit` succeeds and fences signal, but the rest of the submission never runs, so everything drawn after that
+point in the frame is missing. The only sign is in logcat:
+
+```
+W Adreno-GSL: <gsl_ldd_control:467>: ioctl fd 4 code 0xc040094a (IOCTL_KGSL_GPU_COMMAND) failed: errno 71 Protocol error
+```
+
+Removing either the draw or the clear avoids the fault. Making the clear smaller, or clearing depth along with
+stencil, doesn't. It doesn't happen every time, either: the same sequence (the same draw, then a stencil clear of the
+whole framebuffer) on a 480x272 framebuffer earlier in the same frame ran fine, while on a newly created 256x272 one
+it faulted. The validation layers, synchronization validation included, report nothing.
+
+Seen in PPSSPP in Ridge Racer 2 (UCES00422), which lost its speedometer, the pause menu and its darkening overlay.
+The draw uploads the game's pixels into a framebuffer that a palette is then read from. The workaround below also
+fixed rendering of Brave Story: New Traveler, Hexyz Force and the first Ridge Racer's speedometer on the same phone.
+
+#### Workaround
+
+Clear in the render pass's load op instead (`loadOp = VK_ATTACHMENT_LOAD_OP_CLEAR` for depth and stencil). That's
+equivalent as long as nothing earlier in the pass has used depth or stencil, which is the case here, since the draw
+before the clear only writes color. It's also faster on tilers. PPSSPP now always merges such clears into the load op.
+
+#### Affected hardware
+
+Qualcomm Adreno 506, Vulkan 1.0.20 (driver build from December 2016, Android 7, Redmi Note 4). Unknown whether later
+drivers or other Adreno 5xx are affected.
+
 ## OpenGL ES bugs
 
 ### Depth copied by drawing it isn't exact
