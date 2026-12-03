@@ -78,6 +78,27 @@ From PPSSPP 1.21 (and current [development builds](/devbuilds)), these two are r
 
 Merge a different config file into the current configuration, as in `--appendconfig=FILE.ini`.
 
+### Taking screenshots of the UI
+
+These are for taking screenshots of PPSSPP's own UI at the size of a phone or tablet, for example for app store listings, using the Windows build. They are in current [development builds](/devbuilds). None of them are saved to the configuration.
+
+* `--xres=N`, `--yres=N` - make the window's contents exactly N pixels wide and high, with the title bar and borders around that. The window can be larger than the screen. On Linux and Mac, these set the window size as before.
+* `--dpi=SCALE` - the display scale, where 1.0 is 96 DPI. On Windows this also turns off the UI size setting for the run. To match a phone with an Android density of D, use D / 240.
+* `--mobile-ui` - show the UI as it is on phones and tablets (Windows only).
+* `--safe-insets=LEFT,TOP,RIGHT,BOTTOM` - pretend the display has these safe insets, in pixels, like a phone's camera cutout or home indicator (Windows only).
+* `--no-exit-button` - leave the Exit button out of the main screen, as in the iOS App Store build.
+* `--version-override=VERSION` - show VERSION on the main screen instead of the build's own, so a development build can stand in for a release.
+* `--screenshot-save=FILE` - save a PNG of the window's contents to FILE, then exit.
+* `--screenshot-delay=SECONDS` - how long to wait before that screenshot (default 2).
+
+For example, a 1080x1920 phone screen:
+
+```cmd
+PPSSPPWindows64.exe --windowed --mobile-ui --skip-logo --xres=1080 --yres=1920 --dpi=1.75 --screenshot-save=phone.png
+```
+
+`Tools/store_screenshots.py` in the PPSSPP source takes the whole set needed for Google Play and the App Store this way, with the right sizes and insets for each device.
+
 ## Windows-only command line arguments
 
 Some of these will be gneralized at some point.
