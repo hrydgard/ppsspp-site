@@ -23,7 +23,7 @@ To read a game disc into an ISO is called "dumping" for historical reasons - it'
 
 ## Getting the game on your device
 
-If you're playing on a mobile device, the easiest way is the new Upload button, which is available from 1.20. Click it, and it will tell you a URL to go to on another device on the same network. From that device you can then upload games to the device.
+If you're playing on a mobile device, the easiest way is the new Upload button, which is available from 1.20. Click it, and it will tell you a URL to go to on another device on the same network. From that device you can then upload games to the device. For other ways, see [How to transfer PSP games to your mobile device](/docs/getting-started/installing-games-android).
 
 ## Compressed ISO formats
 

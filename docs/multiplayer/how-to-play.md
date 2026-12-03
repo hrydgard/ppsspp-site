@@ -27,7 +27,7 @@ See [Ad hoc servers](/docs/multiplayer/adhoc-servers).
 
 This is a new feature in PPSSPP 1.20, implemented by Kethen in [#21116].
 
-It uses the `aemu_postoffice` [protocol](https://github.com/Kethen/aemu_postoffice/blob/main/design.md) to route packets in a more reliable way than the usual direct connections. A server implementation can be found [here](https://github.com/Kethen/aemu_postoffice/releases).
+It uses the `aemu_postoffice` [protocol](https://github.com/Kethen/aemu_postoffice/blob/main/design.md) to route packets in a more reliable way than the usual direct connections. A server implementation can be found [here](https://github.com/Kethen/aemu_postoffice/releases), see [Setting up relay servers](/docs/multiplayer/setting-up-relay-servers).
 
 ### Users currently have access to reliable ad hoc in P2P mode
 
@@ -49,4 +49,4 @@ This should almost always be set to `10000` nowadays.
 
 The issue is that some games use network ports that are not allowed for general use on general Linux systems (like Android), where ports `1-1024` are considered *privileged*.
 
-To get around this, PPSSPP supports adding an offset to all network port numbers. Note, this of course means that for two players to be able to play each other, they must all agree on and use the same port offset.
+To get around this, PPSSPP supports adding an [offset](/docs/settings/network#port-offset) to all network port numbers. Note, this of course means that for two players to be able to play each other, they must all agree on and use the same port offset.

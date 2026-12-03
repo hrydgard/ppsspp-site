@@ -14,8 +14,8 @@ Otherwise, try turning off (in order):
 
 * Enable cheats (under System)
 * Enable networking/WLAN (under Network)
-* Fast memory (under System)
-* Change CPU Clock speed (under System)
+* [Fast memory](/docs/settings/system#fast-memory) (under System)
+* [Change CPU Clock speed](/docs/settings/system#change-emulated-psp-s-cpu-clock-unstable) (under System)
 * Anything under Speed hacks (under Graphics)
 * Frameskipping (under Graphics)
 
@@ -25,7 +25,7 @@ If you had to turn off "Frameskipping" or "Fast memory" - you've found a bug.  T
 
 ## Step 3: Check your disc file
 
-Check the CRC of your ISO, and make sure it's a good copy.  Sometimes files can become corrupt, and if you downloaded it, you may easily get a hacked/broken/partial disc.  See [the FAQ](/docs/faq) to learn how to get games that will work properly.
+[Check the CRC of your ISO](/docs/troubleshooting/game-wont-load#make-sure-your-iso-file-is-ok), and make sure it's a good copy.  Sometimes files can become corrupt, and if you downloaded it, you may easily get a hacked/broken/partial disc.  See [How to get games](/docs/getting-started/how-to-get-games) to learn how to get games that will work properly.
 
 ## Step 4: Update your drivers (PC only)
 
@@ -47,7 +47,7 @@ This can help you find if there's a certain version of PPSSPP that used to work,
 
 ## If all else fails
 
-Try to find a good way to reproduce the crash, and create a log of the crash.  On Android, an "adb logcat" can help a lot, and on Windows, running DebugLog from a git build will generate a log.
+Try to find a good way to reproduce the crash, and create a log of the crash.  On Android, an ["adb logcat"](/docs/troubleshooting/gettings-logs) can help a lot, and on Windows, running DebugLog from a git build will generate a log.
 
 Make sure to search for an issue first, and if you can't find one, create one.  Remember to include as much information as you can.
 

@@ -15,7 +15,7 @@ From PPSSPP version 1.19, a number of these will be supported on all networking-
 
 DNS is now auto-configured per game, but we still list the DNS addresses below in case you want to set it manually.
 
-Make sure to choose a unique username in Network settings, as it's hard to prevent name-jacking.
+Make sure to choose a unique username in [Network settings](/docs/settings/network#username), as it's hard to prevent name-jacking.
 
 ### PS Rewired
 

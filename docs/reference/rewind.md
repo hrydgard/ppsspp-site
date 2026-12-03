@@ -40,7 +40,7 @@ Some other details:
 
 - Rewind is disabled in [RetroAchievements](/docs/reference/retro-achievements) hardcore mode, just like save states.
 - It's also disabled when playing online in modes where save states aren't allowed.
-- A snapshot is a save state, so it comes with the same caveats. It's taken at an arbitrary point, which in rare cases can be one where the game doesn't like being restored.
+- A snapshot is a save state, so it comes with the same caveats (see [Save state time warps](/docs/troubleshooting/save-state-time-warps)). It's taken at an arbitrary point, which in rare cases can be one where the game doesn't like being restored.
 
 ## Memory usage
 

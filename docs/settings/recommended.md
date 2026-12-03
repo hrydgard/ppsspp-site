@@ -15,7 +15,7 @@ If you have a powerful device, to get the most out of your games, in Graphics se
 * Use the Vulkan backend, and set MSAA to 4x, or even 8x.
 * Disable everything under Speedhacks.
 
-That's about how good things will get, without delving into texture upscaling or replacement.
+That's about how good things will get, without delving into [texture upscaling](/docs/settings/graphics#texture-scaling) or [replacement](/docs/reference/use-texture-replacement).
 
 ## Low-end hardware
 
@@ -38,6 +38,6 @@ Especially when playing rhythm-based games like Patapon, or even when playing an
 Here are the recommended settings to minimize input-to-screen latency:
 
 * Use the Vulkan graphics backend
-* Set "Buffer graphics commands" to 1 or even "No buffer".
+* Set ["Buffer graphics commands"](/docs/settings/graphics#buffer-graphics-commands) to 1 or even "No buffer".
 * Turn off VSync.
-* Experiment with the "System / Force Real Clock Sync" setting
+* Experiment with the ["System / Force Real Clock Sync"](/docs/settings/system#force-real-clock-sync) setting

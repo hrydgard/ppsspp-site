@@ -18,7 +18,7 @@ There's a new site though that has quite a few: [PlayDreamCreate](https://playdr
 The PSP was released in 2005, and contained a number of bugs that made it easy to run your own code on the device.
 A large community of hackers emerged who figured out how it worked and wrote their own software for the device.
 
-There's now a lot of small homemade games to run, and a free homebrew "SDK" (software development kit) to make your own.
+There's now a lot of small homemade games to run, and a free homebrew "SDK" (software development kit) to make your own (see [Homebrew development](/docs/development/homebrew-development)).
 
 ### Where can I find them?
 
@@ -28,6 +28,6 @@ There's now a lot of small homemade games to run, and a free homebrew "SDK" (sof
 
 ### How do I get them on my device?
 
-If you have manually downloaded homebrew, unzip it and put the game folder in `PSP/GAME` in your memstick directory.
+If you have manually downloaded homebrew, unzip it and put the game folder in `PSP/GAME` in your [memstick directory](/docs/faq#memstick).
 
 <div class="alert alert-warning">Games that come in the form of an <code>EBOOT.EPB</code> should always be copied <b>together with</b> the folder containing it.</div>

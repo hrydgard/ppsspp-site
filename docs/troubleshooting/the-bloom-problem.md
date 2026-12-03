@@ -8,6 +8,6 @@ Blooms are usually accomplished by taking a copy of the rendered image, blurring
 
 PSP games always run at a fixed resolution of 480x272 (except a few like GTA that use higher internal resolutions and then downscale). They thus usually do a hardcoded number for steps. Unfortunately, as resolution increases, more blurring steps are needed, but the games just won't perform them.
 
-In PPSSPP, we have a mitigation for this problem where we render buffers other than the main framebuffer at the standard PSP resolution instead of at upscaled resolutions. This means that only the initial copy from the rendered game image to the first blurring target will induces aliasing, further steps will result in a smooth blur, creating an acceptable bloom effect.
+In PPSSPP, we have a mitigation for this problem, [Lower resolution for effects](/docs/settings/graphics#lower-resolution-for-effects), where we render buffers other than the main framebuffer at the standard PSP resolution instead of at upscaled resolutions. This means that only the initial copy from the rendered game image to the first blurring target will induces aliasing, further steps will result in a smooth blur, creating an acceptable bloom effect.
 
 In some games, though, we are not able to use this since other effects in the game require full resolution buffers. An example of this is Burnout Dominator, where the bloom does not look good but is currently unfixable.

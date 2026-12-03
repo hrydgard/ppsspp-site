@@ -16,7 +16,7 @@ Plugins are compatible with save states, but updating/removing plugins will not 
 
 ## Dual Analog Support
 
-Some plugins might add second analog stick support, in order to fully take advantage of this feature, second analog stick needs to be configured in the controls menu.
+Some plugins might add second analog stick support, in order to fully take advantage of this feature, second analog stick needs to be configured in the [controls menu](/docs/settings/controls#control-mapping) (the [RightAn. bindings](/docs/reference/key-bindings#rightan-left-right-up-down)).
 
 ## Available plugins
 

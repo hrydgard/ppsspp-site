@@ -12,7 +12,7 @@ For this game, if you want the sharp pixel look, change texture filtering to nea
 
 ## Darkstalkers
 
-This game draws to the screen using the CPU. This is highly unusual outside homebrew software, and it even uses the GE to draw hardware accelerated graphics and then draws using the CPU on top. This is not possible to emulate efficiently using a PC GPU, so instead, for this game we force the use of our software renderer, with some special optimizations.
+This game draws to the screen using the CPU. This is highly unusual outside homebrew software, and it even uses the GE to draw hardware accelerated graphics and then draws using the CPU on top. This is not possible to emulate efficiently using a PC GPU, so instead, for this game we force the use of our [software renderer](/docs/settings/graphics#software-rendering), with some special optimizations.
 
 Additionally, this game runs at an unusual resolution, and it ends each frame by upscaling its lower resolution framebuffer to full screen. This is quite expensive to do with the software renderer due to it being a full screen bilinear filtered blit, plus it ruins the sharpness of the image, so instead we completely bypass this step, and use the low original resolution directly, for a much better result.
 

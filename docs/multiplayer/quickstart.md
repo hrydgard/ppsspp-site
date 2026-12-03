@@ -14,7 +14,7 @@ In both cases, there are now servers run by volunteers that simulates game serve
 
 ## First step
 
-Enable networking on the "Networking" tab in PPSSPP's settings (looks like a Wi-Fi symbol in portrait mode). Then, choose your path:
+Enable networking on the ["Networking" tab](/docs/settings/network) in PPSSPP's settings (looks like a Wi-Fi symbol in portrait mode). Then, choose your path:
 
 ## Getting started with ad hoc on relay servers
 
@@ -30,7 +30,7 @@ The server list is available directly in the app, but you can also browse it her
 
 Not all games that support infrastructure gameplay have "revival" servers yet, but many do. PPSSPP is, from version 1.19.3, set up to autoconfigure everything.
 
-After enabling networking, all you need to do is to set a "Username" under Infrastructure in Networking settings in PPSSPP. Then things will "just work", in supported games.
+After enabling networking, all you need to do is to set a "Username" under Infrastructure in Networking settings in PPSSPP. Then things will "just work", in [supported games](/docs/multiplayer/infrastructure-servers).
 
 <div class="alert alert-info">Note: Unlike ad hoc, infrastructure username is separate from the nickname of the emulated PSP.</div>
 

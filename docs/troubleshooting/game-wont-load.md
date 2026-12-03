@@ -20,15 +20,15 @@ If not, it might still be a valid file, but it's worth looking into (re-dumping 
 
 ### Do not use graphics settings in the "Speedhacks" section
 
-Settings like "Skip buffer effects" can completely break graphics in some games. Do not use them.
+Settings like ["Skip buffer effects"](/docs/settings/graphics#speedhacks) can completely break graphics in some games. Do not use them.
 
 ### Do other games run?
 
-If not, there might be something wrong with your graphics driver, and it might be worth trying another rendering backend in settings.
+If not, there might be something wrong with your graphics driver, and it might be worth trying another [rendering backend](/docs/settings/graphics#backend) in settings.
 
 ### Is it a homebrew app?
 
-Place it in the PSP/GAME directory in your memstick folder, don't try to run it from elsewhere, it might not find its data files.
+Place it in the PSP/GAME directory in your [memstick folder](/docs/faq#memstick), don't try to run it from elsewhere, it might not find its data files.
 
 ## PPSSPP won't start (or shows a black screen)!
 

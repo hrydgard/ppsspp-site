@@ -21,6 +21,8 @@ We have implemented support for a few of the most common graphics APIs:
 * D3D9: Windows-only. Mainly useful on very old laptops with Intel GPUs. It's no longer available from PPSSPP 1.20.
 * Metal: Mac and iOS only, from PPSSPP 1.21 (and current [development builds](/devbuilds)). It's not the default yet.
 
+On some Android devices, you can also load [custom Vulkan drivers](/docs/reference/custom-drivers).
+
 ### Device
 
 If you have multiple available GPU devices, they'll be listed here. Pick the fastest one, of course.
@@ -36,7 +38,7 @@ than 1x can affect performance, depending on your hardware, but will create a mu
 
 You might get a bit of extra antialiasing by setting the resolution higher than what your monitor can do, and letting the emulator downscale, there are also a few postprocessing filters that do a good job helping out with that. But it's better to use MSAA in Vulkan.
 
-Not all games work perfectly in higher resolution, as PSP games were made to run at exactly 480x272 and only tested at that resolution. The most common artifact is thin lines between elements in menus and HUD. This can sometimes be worked around by using texture upscaling, but is not always practically fixable, and might have other problems.
+Not all games work perfectly in higher resolution, as PSP games were made to run at exactly 480x272 and only tested at that resolution. The most common artifact is thin lines between elements in menus and HUD (see [The graphics don't look right](/docs/troubleshooting/graphics-dont-look-right)). This can sometimes be worked around by using texture upscaling, but is not always practically fixable, and might have other problems.
 
 Higher resolutions have obvious benefits for 3D games, but 2D games can benefit too, depending on their style. If it's mostly just pixel-aligned sprites art like in King of Fighters (typical of ports from 2D consoles) there won't be any benefits. If they scale and rotate stuff (think Patapon) or use vector graphics like loco roco, that will look better at higher rendering resolutions.
 
@@ -44,7 +46,7 @@ Higher resolutions have obvious benefits for 3D games, but 2D games can benefit 
 
 The software renderer is mostly more accurate, but runs a lot slower than using the GPU to render. It also doesn't allow for rendering at higher resolutions, it's limited to 1x and ignores a lot of settings.
 
-Can be useful for development, or a small number of games and homebrew apps that the hardware renderers can't currently handle properly (Brooktown High for example) or if you just like the look of authentic PSP rendering with dithering and so on.
+Can be useful for development, or a small number of games (like [Darkstalkers](/docs/reference/strange-games#darkstalkers), where it's forced on) and homebrew apps that the hardware renderers can't currently handle properly (Brooktown High for example) or if you just like the look of authentic PSP rendering with dithering and so on.
 
 ### Antialiasing (MSAA)
 
@@ -82,7 +84,7 @@ In Vulkan, the "Mailbox" present mode is non-tearing and has almost as good late
 
 Unless you require "exclusive fullscreen" on your hardware (maybe you use VRR), it's recommended to use it, especially on 60hz displays. Framerate may be very slightly less consistent but it's generally worth it for the reduced latency.
 
-However, if you are experiencing issues with framerate or smoothness, especially on Windows 10, try turning this off.
+However, if you are experiencing issues with framerate or smoothness, especially on Windows 10, try turning this off. See also [Minimizing latency](/docs/settings/recommended#minimizing-latency).
 
 ## Framerate control
 
@@ -105,7 +107,7 @@ Lets you set an alternative speed to play at, that can be toggled with a bindabl
 Useful for passing very tricky sections in games in slow motion, or for speeding things up in a
 more predictable manner than using the unlimited fast-forward key.
 
-Unfortunately due to how the way this works, audio will glitch and crackle at any other speed than 100%. This can be reduced by setting "Playback mode" to "Smooth" in Audio settings.
+Unfortunately due to how the way this works, audio will glitch and crackle at any other speed than 100%. This can be reduced by setting ["Playback mode"](/docs/settings/audio#playback-mode) to "Smooth" in Audio settings.
 
 ## Lens flare occlusion
 

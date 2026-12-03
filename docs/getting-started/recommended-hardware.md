@@ -22,7 +22,7 @@ It also works on many Intel Macs but has issues on Radeon GPUs on Mac, unfortuna
 ## Controllers
 
 PPSSPP is compatible with almost any game controller.
-This page lists some things that have been tested to work.
+This page lists some things that have been tested to work. See [Control settings](/docs/settings/controls) for mapping them, and [Game controller problems](/docs/troubleshooting/control-stick-problems) if they don't work.
 
 ### Controllers for Android
 

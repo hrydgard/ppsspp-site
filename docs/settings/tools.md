@@ -23,7 +23,7 @@ A large amount of obscure settings and test screens that have been added over th
 
 ## Remote disc streaming
 
-Lets you play ISOs shared from another instance of PPSSPP running on the same network. Can be convenient for testing many games quickly on a mobile phone for example, without having to copy the games over to the device, which might fill it up unless you carefully manage storage.
+Lets you play ISOs shared from another instance of PPSSPP running on the same network. Can be convenient for testing many games quickly on a mobile phone for example, without having to copy the games over to the device, which might fill it up unless you carefully manage storage. See [Disc streaming](/docs/reference/disc-streaming).
 
 ## PSP Firmware
 

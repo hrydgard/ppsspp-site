@@ -2,11 +2,11 @@
 
 ## Analog limiter
 
-Bind this if you want to control the analog stick with a digital controller like a keyboard, and you want to be able to move the stick only halfway out from the middle. Pressing this button does that.
+Bind this if you want to control the analog stick with a digital controller like a keyboard, and you want to be able to move the stick only halfway out from the middle. Pressing this button does that. How far is set by [Analog limiter](/docs/settings/controls#analog-limiter) in Control settings.
 
 ## Rapid Fire
 
-Holding this button will repeat all the normal PSP button inputs (Cross, Circle, etc) during the hold. This is useful for quickly skipping lots of dialog while fast-forwarding, for example.
+Holding this button will repeat all the normal PSP button inputs (Cross, Circle, etc) during the hold. This is useful for quickly skipping lots of dialog while fast-forwarding, for example. The rate is set by [Rapid fire interval](/docs/settings/controls#rapid-fire-interval).
 
 ## Fast-forward
 

@@ -6,7 +6,7 @@
 
 The PPSSPP Legacy Edition is really just the same as a regular PPSSPP build, except it has been built specifying an old target Android SDK version (29, specifically).
 
-This means that it's not affected by the Scoped Storage requirement of Android 11+, meaning that it can work without a folder browser app being available on your device, which helps on Android TV devices.
+This means that it's not affected by the [Scoped Storage requirement](/docs/getting-started/save-data-and-storage) of Android 11+, meaning that it can work without a [folder browser app](/docs/troubleshooting/cant-pick-folder) being available on your device, which helps on Android TV devices.
 
 <div class="alert alert-info">NOTE: You might want to try the <a href="https://play.google.com/store/apps/details?id=nextapp.fx">FX File Explorer</a> first,
 it has been reported by users to work around the problem.</div>

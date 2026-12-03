@@ -10,7 +10,7 @@ Here are the generic system settings for PPSSPP, including the user interface co
 
 ### Language
 
-Change the language of PPSSPP's user interface.
+Change the language of PPSSPP's user interface. If a translation is missing or incomplete, you can [help translate](/docs/development/translation).
 
 ### UI size adjustment (DPI)
 
@@ -44,7 +44,7 @@ Lets you control the color of the menu.
 
 ### Show Memory Stick Folder
 
-Opens up your Memory Stick folder. Only available on desktops.
+Opens up your Memory Stick folder. Only available on desktops. See also [Save data and storage on Android](/docs/getting-started/save-data-and-storage) and [on Windows](/docs/getting-started/save-data-and-storage-windows).
 
 ### Memory Stick inserted
 
@@ -71,7 +71,7 @@ Fast Memory (unstable)
 
 This option omits checks that memory accesses that the game makes are valid. Thus, there is an increase in speed.
 
-This doesn't mean inaccurate emulation, it's how the real hardware worked, games would crash if they accessed invalid addresses - though turning it off can sometimes paper over crashes caused by other inaccuracies in emulation, if you also turn on Ignore bad memory accesses.
+This doesn't mean inaccurate emulation, it's how the real hardware worked, games would crash if they accessed invalid addresses - though turning it off can sometimes paper over [crashes](/docs/troubleshooting/ppsspp-keeps-crashing) caused by other inaccuracies in emulation, if you also turn on Ignore bad memory accesses.
 
 Generally recommend to keep it on.
 
@@ -98,6 +98,8 @@ overclock the PSP CPU from 222 to 333mhz on their own).
 Overclocking can be useful to avoid framedrops that would happen on the real hardware (approximately). Underclocking can sometimes help games run on really slow CPUs by triggering internal frameskipping in games, but doesn't always do that.
 
 ## Save states
+
+Some games get confused by save states, see [Save state time warps](/docs/troubleshooting/save-state-time-warps).
 
 ### Savestate slot backups
 
@@ -143,7 +145,7 @@ down to save energy - they won't have to spin up again in the middle of gameplay
 
 ### Check for new versions of PPSSPP
 
-If this is enabled, PPSSPP will occasionally check for new versions and alert you if one is available. Note that this does not include an auto-updater (yet).
+If this is enabled, PPSSPP will occasionally check for new versions and alert you if one is available. Note that this does not include an auto-updater (yet), see [Updating PPSSPP](/docs/reference/how-to-update).
 
 ### Save screenshots in PNG format
 

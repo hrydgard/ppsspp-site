@@ -7,7 +7,7 @@ Usually they require putting the music in a specific folder and then enabling th
 To find the location of your Memory Stick on your device, navigate to <b class="inapp">Settings -> System -> PSP Memory Stick -> Show Memory Stick folder</b>.
 
 <div class="alert alert-warning">Several games require you to put the music into <code>ms:/MUSIC</code> at the root of the Memory Stick.
-    Unfortunately this can't be done on Android if your device uses scoped storage and your memstick folder is named exactly <code>PSP</code>, because then <code>PSP</code> is the actual root.
+    Unfortunately this can't be done on Android if your device uses scoped storage and your memstick folder is named exactly <code>PSP</code>, because then <code>PSP</code> is the actual root (see <a href="/docs/getting-started/save-data-and-storage#pitfalls">Pitfalls</a>).
     In the future, this will be possible by creating a <code>ROOT</code> folder in the <code>PSP</code> folder to simulate this.
 </div>
 

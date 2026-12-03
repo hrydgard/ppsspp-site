@@ -11,7 +11,7 @@ This also means that now the iOS version is prioritized nearly as highly as the 
 
 ## Limitations
 
-The one serious limitation of functionality that PPSSPP (and other emulators) are still subject to on iOS is the inability to "JIT",
+The one serious limitation of functionality that PPSSPP (and other emulators) are still subject to on iOS is the inability to ["JIT"](/docs/faq#what-is-the-jit-and-why-can-t-we-use-it-on-ios),
 that is, to generate machine code at runtime and run it.
 This is very useful when emulating foreign CPU architectures such as the PSP's CPU (known as Allegrex).
 
@@ -49,7 +49,7 @@ There may be others.
 First, make sure you have your games as ISO (or CSO or CHD) files.
 See [How to get games](/docs/getting-started/how-to-get-games) and [How to dump games](/docs/getting-started/dumping-games).
 
-Connect your device via USB to a Mac and use Finder to copy over games and savedata directly to the app.
+Connect your device via USB to a Mac and use Finder to copy over games and savedata directly to the app ([step by step](/docs/getting-started/installing-games-android#ios)).
 After this, they will be located on the virtual Memory Stick.
 
 If you don't have a Mac, use a Windows device and install [Apple Devices app](https://apps.microsoft.com/detail/9np83lwlpz9k).

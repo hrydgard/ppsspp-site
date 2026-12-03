@@ -7,10 +7,10 @@ PSP games are games originally created for the Sony PlayStation Portable, or PSP
 They are normally sold as either small plastic "UMD" discs or as downloadable content from the PlayStation Store through PlayStation Network.
 
 To use them with PPSSPP, we must turn them into files.
-An "ISO file" is a raw copy of a disc (which can optionally be compressed).
+An "ISO file" is a raw copy of a disc (which can optionally be [compressed](/docs/getting-started/dumping-games#compressed-iso-formats)).
 For instructions on how to do this yourself, see [Dumping games](/docs/getting-started/dumping-games).
 
-PSP games that have been downloaded from PSN onto a real PSP can be copied off the PSP through USB and played directly.
+PSP games that have been downloaded from PSN onto a real PSP can be [copied off the PSP](/docs/getting-started/dumping-games#digital-downloads) through USB and played directly.
 
 You can also download [demos and homebrew games](/docs/getting-started/how-to-get-demos-and-homebrew), these are available for free.
 

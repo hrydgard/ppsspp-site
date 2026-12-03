@@ -4,7 +4,7 @@ position: 3
 
 # Ad hoc server list
 
-For more information about ad hoc play, see [How to play ad hoc multiplayer](/docs/multiplayer/how-to-play).
+For more information about ad hoc play, see [How to play ad hoc multiplayer](/docs/multiplayer/how-to-play). To run your own server, see [Setting up relay servers](/docs/multiplayer/setting-up-relay-servers).
 
 ## Online servers
 

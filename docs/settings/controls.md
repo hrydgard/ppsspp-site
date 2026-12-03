@@ -9,7 +9,7 @@ There are many ways to control PPSSPP, and a lot of settings to configure so you
 
 ### Control Mapping
 
-Rebind PSP controls to keyboard, game pad and virtual buttons.
+Rebind PSP controls to keyboard, game pad and virtual buttons. See [What are all those key binds?](/docs/reference/key-bindings) for the less obvious ones, and [Game controller problems](/docs/troubleshooting/control-stick-problems) if your controller isn't working.
 
 ### Calibrate analog stick
 

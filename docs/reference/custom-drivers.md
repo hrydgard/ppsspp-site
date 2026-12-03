@@ -14,7 +14,7 @@ This feature is not nearly as beneficial as it is for say Dolphin, Yuzu or RPCS3
 
 Note that this feature is not available for phones PowerVR GPUs, nor any other type of GPU other than modern Adreno and some Mali GPUs. You can check what GPU you have by going to `Settings/Tools/System Information` within PPSSPP.
 
-Also note that these drivers only apply to Vulkan, not OpenGL. OpenGL always uses the pre-installed proprietary driver.
+Also note that these drivers only apply to the [Vulkan backend](/docs/settings/graphics#backend), not OpenGL. OpenGL always uses the pre-installed proprietary driver.
 
 ## How to download and use Adreno drivers
 

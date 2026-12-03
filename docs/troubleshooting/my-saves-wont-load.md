@@ -6,13 +6,13 @@ Saves can be a few different places, depending on your platform and how PPSSPP i
 
 ### Windows
 
-If you extracted the zip somewhere in your Downloads or Desktop, the Memory Stick will be in the `memstick` folder next to the PPSSPP program.
+If you extracted the zip somewhere in your Downloads or Desktop, the Memory Stick will be in the `memstick` folder next to the PPSSPP program. See [Save data and storage on Windows](/docs/getting-started/save-data-and-storage-windows).
 
 When PPSSPP can't create files next to the program (usually because it's in Program Files or something), it puts them inside My Documents. Look for a PPSSPP folder.
 
 ### Android
 
-The memstick is just the same as your storage - it's meant to be just like the PSP.
+The memstick is just the same as your storage - it's meant to be just like the PSP. On Android 11 and later, it's the folder you picked, see [Save data and storage on Android](/docs/getting-started/save-data-and-storage).
 
 ### macOS and Linux
 
@@ -32,7 +32,7 @@ Some games lock savedata to a specific device using the MAC address (which is a 
 
 One known affected game is Invizimals, I'm sure there are more but I can't find a list right now.
 
-Mac addresses look something like `1c:ba:24:f3:a9:57`. To load savegames affected by this, you will have to change PPSSPP's MAC address (in Network settings) to match the device the game was originally saved on. If that was another instance of PPSSPP, just write down its MAC address and put it in your local instance.
+Mac addresses look something like `1c:ba:24:f3:a9:57`. To load savegames affected by this, you will have to change PPSSPP's MAC address (in [Network settings](/docs/settings/network#change-mac-address)) to match the device the game was originally saved on. If that was another instance of PPSSPP, just write down its MAC address and put it in your local instance.
 
 To determine the MAC address of a real PSP, go into Settings / System / System Information. Many PSPs will show their MAC address right there.
 

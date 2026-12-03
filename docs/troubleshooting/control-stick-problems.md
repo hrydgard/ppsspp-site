@@ -9,7 +9,7 @@ Things to check:
 * If on Android, can you navigate other apps with the connected gamepad? If not, troubleshoot that first.
 * Go to Settings/Tools/Developer Tools and open the Touchscreen Test. It's a bit of a misnomer since it
   can also be used to check other input. Push some buttons and see if any messages show up on screen.
-* If the above worked, you should be able to go to Settings/Controls/Control Mapping and use Auto configure.
+* If the above worked, you should be able to go to [Settings/Controls/Control Mapping](/docs/settings/controls#control-mapping) and use Auto configure.
 * If Auto configure didn't work, try manually mapping the inputs one by one. Click "O" and then press the
   button you want to use for that, for example.
 
@@ -17,7 +17,7 @@ Things to check:
 
 The God of War games have a few events where you need to rotate the stick a few full laps. Doing that on the touchscreen, or especially with keyboard inputs, can be a little tricky but there's another way.
 
-IMPORTANT: Before doing the below, check that you have disabled Frameskipping on the Graphics tab in settings - this can interfere with the move. This might make it possible for you to perform the move without issue.
+IMPORTANT: Before doing the below, check that you have disabled [Frameskipping](/docs/settings/graphics#frame-skipping) on the Graphics tab in settings - this can interfere with the move. This might make it possible for you to perform the move without issue.
 
 Anyway, here are the steps to enable doing it the easy way:
 

@@ -6,11 +6,11 @@ We're always working on improving graphics, but a lot of games look great alread
 
 ## Step 2: Check for known problems
 
-Are you seeing font characters getting substituted with others, or sprites being swapped? Very likely all you need to do is to turn off the speedhack "Lazy texture caching".
+Are you seeing font characters getting substituted with others, or sprites being swapped? Very likely all you need to do is to turn off the speedhack ["Lazy texture caching"](/docs/settings/graphics#lazy-texture-caching).
 
 Thin glitchy lines in the UI? These are usually an artifact of rendering at higher resolution than 1x and are not always fixable. Cranking up "Texture scaling" can help (but has its own drawbacks).
 
-Are you seeing cracks in the ground? Turn up the spline/bezier quality.
+Are you seeing cracks in the ground? Turn up the [spline/bezier quality](/docs/settings/graphics#spline-bezier-curves-quality).
 
 Black screen, missing effects? Make sure "Skip buffer effects" isn't checked.
 
@@ -18,9 +18,9 @@ Try turning off everything under "Speed hacks".
 
 ## Step 3: Change your settings
 
-Under System, there's a way to reset PPSSPP's settings to defaults. Try this first of all.  Remember that you might have created "game specific" settings too.
+Under System, there's a way to reset PPSSPP's settings to defaults. Try this first of all.  Remember that you might have created ["game specific" settings](/docs/reference/custom-game-configs) too.
 
-Otherwise, some settings to keep in mind (under Graphics):
+Otherwise, some settings to keep in mind (under [Graphics](/docs/settings/graphics)):
 
 * The settings under "Speed hacks", as mentioned above - turn them off.
 * Backend - try a different one if you can
@@ -29,7 +29,7 @@ Otherwise, some settings to keep in mind (under Graphics):
 * Texture upscale level - sometimes causes glitches and weird lines
 * Texture filtering - "Auto" is what the PSP does, try that first
 
-And a couple under System:
+And a couple under [System](/docs/settings/system#emulation):
 
 * I/O timing method - sometimes changing this helps graphical issues
 * Change emulated PSP's CPU clock - causes weird glitches, sometimes bad graphics - leave at auto
@@ -44,7 +44,7 @@ Also, using save states only is kinda like playing on the PSP without ever turni
 
 On desktop, make sure you're using the latest & greatest drivers.  On Android, try applying system updates.  Many weird rendering issues are caused by bugs in drivers.
 
-PPSSPP does things most games don't, because it's trying to port old style game rendering tricks to modern graphics cards.  So we find all the good bugs in drivers.
+PPSSPP does things most games don't, because it's trying to port old style game rendering tricks to modern graphics cards.  So we find all the good bugs in drivers (see [Vulkan driver bugs](/docs/articles/vulkan-driver-bugs) for some examples).
 
 ## Step 6: Try the latest version
 

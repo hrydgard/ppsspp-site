@@ -24,7 +24,7 @@ This setting is currently only available on desktop (Windows, Mac and Linux). It
 
 In newer builds, just "MAC address", with a Randomize button next to it.
 
-You can change the MAC address of the emulated PSP here. However, it's not recommended to change it once you have set it - since some games will lock savegames to the specific address, invalidating them if you change it!
+You can change the MAC address of the emulated PSP here. However, it's not recommended to change it once you have set it - since some games will [lock savegames to the specific address](/docs/troubleshooting/my-saves-wont-load#is-the-save-data-device-locked), invalidating them if you change it!
 
 ### WLAN channel
 
@@ -36,7 +36,7 @@ This setting doesn't really do anything meaningful, considering removing it.
 
 In newer builds, just "Ad hoc server address".
 
-This lets you select what server to use.
+This lets you select what server to use. See the [Ad hoc server list](/docs/multiplayer/adhoc-servers).
 
 ### Try to use server-provided packet relay
 
@@ -76,7 +76,7 @@ See [infrastructure servers](/docs/multiplayer/infrastructure-servers) for more 
 
 ## UPnP (port forwarding)
 
-This is used when playing ad hoc in the old P2P (non-relay) mode.
+This is used when playing ad hoc in the old [P2P (non-relay) mode](/docs/multiplayer/quickstart#ad-hoc-in-p2p-mode-and-other-setups).
 
 ## Chat / Quick chat
 
@@ -88,7 +88,7 @@ Configure multiplayer chat here. From PPSSPP 1.21 (and current [development buil
 
 Leave at 10000. Both PPSSPP and aemu (software for modified PSPs) use a port offset of 10000 by default. If you want to try to connect to an unmodified PSP, this should be set to 0, but otherwise the default is best.
 
-If you want to try connecting to a real PSP, use 0 here. Otherwise, unless you have a very specific an unusual use case, always leave this at the default of 10000. Players who want to play together need to have the same port offset for connections to succeed.
+If you want to try connecting to a real PSP, use 0 here. Otherwise, unless you have a very specific an unusual use case, always leave this at the default of 10000. Players who want to play together need to have the same port offset for connections to succeed. See [Port offsets](/docs/multiplayer/how-to-play#port-offsets) for why it exists.
 
 ### Allow speed control while connected
 
