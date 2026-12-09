@@ -51,6 +51,18 @@ pub struct PlatformInfo {
     downloads: Vec<DownloadInfo>,
     #[serde(default)]
     newline: bool, // visual purposes only
+    // Not one of the main platforms: shown on its own row below them (page_data.extra_platforms),
+    // and only once one of its downloads has a URL or a file in data/downloads.json.
+    #[serde(default)]
+    extra: bool,
+}
+
+impl PlatformInfo {
+    fn has_download(&self) -> bool {
+        self.downloads
+            .iter()
+            .any(|d| !d.old_build_only && (d.url.is_some() || d.download_url.is_some()))
+    }
 }
 
 #[derive(Debug)]
@@ -118,6 +130,7 @@ pub struct GalleryShot {
 #[derive(Debug, Serialize, Default)]
 pub struct PageData {
     pub platforms: Vec<PlatformInfo>,
+    pub extra_platforms: Vec<PlatformInfo>,
     pub version_downloads: Vec<VersionDownloads>,
     pub gallery: Vec<GalleryShot>,
 }
@@ -201,7 +214,7 @@ impl GlobalMeta {
         let file_versions = pivot(&version_binaries);
 
         // Update the platforms with URLs
-        for (index, platform) in &mut platforms.iter_mut().enumerate() {
+        for platform in platforms.iter_mut() {
             for download in &mut platform.downloads {
                 if let Some(filename) = &download.filename {
                     if let Some(version) = file_versions.get(filename) {
@@ -215,12 +228,16 @@ impl GlobalMeta {
                     }
                 }
             }
-            if (index % 3) == 2 {
-                platform.newline = true;
-            }
         }
 
+        // All platforms go in the Previous Releases table, but only the main ones in the grid.
         let version_downloads = boil(url_base, &version_binaries, &platforms);
+
+        let (mut platforms, extra_platforms): (Vec<_>, Vec<_>) = platforms.into_iter().partition(|p| !p.extra);
+        let extra_platforms: Vec<_> = extra_platforms.into_iter().filter(|p| p.has_download()).collect();
+        for (index, platform) in platforms.iter_mut().enumerate() {
+            platform.newline = (index % 3) == 2;
+        }
 
         let build_year = Utc::now().year();
 
@@ -246,6 +263,7 @@ impl GlobalMeta {
             top_nav,
             page_data: PageData {
                 platforms,
+                extra_platforms,
                 version_downloads,
                 gallery,
             },

@@ -1,0 +1,39 @@
+{{!-- One platform's card on the download page (pages/download.hbs), from data/platform.json. --}}
+<div class="col-4">
+    <article {{#if platform_key}}aria-labelledby="{{platform_key}}"{{/if}} class="card">
+        <div class="card-title">
+            {{#if platform_badge}}
+            <img src="/static/img/icons/{{platform_badge}}" alt="" aria-hidden="true" width="36" height="36" class="icon">
+            {{/if}}
+            <h2 {{#if platform_key}}id="{{platform_key}}"{{/if}}>{{title}}</h2>
+        </div>
+
+        <div class="card-contents">
+            {{#each downloads}}
+                {{#unless old_build_only}}
+                    <div {{#if gold_only}}class="gold-only"{{/if}}>
+                        {{#if title}}<h3>{{title}}</h3>{{/if}}
+
+                        <a class="download-button button-block {{#if gold}}button-gold{{/if}}" {{#if url}}
+                            href="{{url}}"{{/if}} {{#if download_url}}href="{{download_url}}"{{/if}}>
+                            <div class="button-contents">
+                                {{#if icon}}
+                                <img src="/static/img/platform/{{icon}}" alt="" aria-hidden="true" width="32" height="32" class="icon">
+                                {{/if}}
+                                {{#if url}}{{name}}{{/if}}
+                                {{#if download_url}}{{name}}{{/if}}
+                            </div>
+                            {{#if service_image}}
+                            <img src="{{service_image}}" alt="{{service_alt}}" class="badge">
+                            {{/if}}
+                        </a>
+
+                        {{#if whats_this_url}}
+                        <a href="{{whats_this_url}}">{{whats_this}}</a><br>
+                        {{/if}}
+                    </div>
+                {{/unless}}
+            {{/each}}
+        </div>
+    </article>
+</div>

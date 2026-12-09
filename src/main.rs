@@ -180,6 +180,7 @@ fn build(opt: &Args, adhoc_servers: &str) -> anyhow::Result<()> {
         "blog_archive",
         "unit",
         "product_card",
+        "download_card",
         "page",
         "feed_rss",
         "feed_atom",

@@ -206,5 +206,19 @@
                 "old_build_only": true
             }
         ]
+    },
+    {
+        "title": "Nintendo Switch",
+        "platform_badge": "switch.svg",
+        "platform_key": "switch",
+        "extra": true,
+        "downloads": [
+            {
+                "name": "PPSSPP for Switch",
+                "short_name": "Switch",
+                "icon": "ppsspp-icon.png",
+                "filename": "ppsspp_switch.zip"
+            }
+        ]
     }
 ]
