@@ -53,7 +53,6 @@ The supoorted formats are:
 * MP3 
 * MP4 (AAC)
 * WAVE (LPCM)
-* WMA (only when activated)
 
 For cover arts to be visible in playlists, you need to embed a 600x600 JPEG onto them, using a program that supports ID3v2.
 
@@ -78,7 +77,6 @@ Possibly more directories work. Files must have dimensions lower or equal to 720
 
 * MP4 H.264 Baseline/Main with AAC audio
 * AVI MJPEG with μ-Law(mulaw) or LPCM audio
-* MP4 MPEG-4 Part 2 Simple Profile (Not tested!), AAC audio
 
 So not that many video will actually work.
 
