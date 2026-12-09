@@ -9,17 +9,15 @@ The **Xross Media Bar**, or **Visual Shell (VSH)** is the PSP's main UI.
     </p>
 </video>
 
-<div class="alert alert-warning">This functionality will be available in PPSSPP 1.21, which is NOT out yet!</div>
-
-From version 1.21, PPSSPP will support running the XMB, or VSH (Visual Shell) as it's known internally.
+From version 2.0, PPSSPP supports running the XMB, or VSH (Visual Shell) as it's known internally.
 
 You can also download the latest [development build](/devbuilds), which does include this functionality.
 
 ## Getting the firmware
 
-The XMB is part of the PSP's firmware. If you're running 1.21 and have tried some games in it, you probably already have it installed. It can be installed the following ways:
+The XMB is part of the PSP's firmware. If you're running 2.0 and have tried some games in it, you probably already have it installed. It can be installed the following ways:
 
-* **Automatically from your games.** Almost every PSP game disc carries a firmware updater. From 1.21, when you start a game, PPSSPP installs the firmware from its disc if you don't have one yet, or if the disc's is newer than the one you have. You can turn this off in [Settings/Tools/PSP Firmware](/docs/settings/tools#psp-firmware). A game's info screen also has an "Install PSP firmware update" choice.
+* **Automatically from your games.** Almost every PSP game disc carries a firmware updater. From 2.0, when you start a game, PPSSPP installs the firmware from its disc if you don't have one yet, or if the disc's is newer than the one you have. You can turn this off in [Settings/Tools/PSP Firmware](/docs/settings/tools#psp-firmware). A game's info screen also has an "Install PSP firmware update" choice.
 * **From an official update.** You can download the latest one, 6.61, [directly from Sony](http://du01.psp.update.playstation.org/update/psp/image/us/2014_1212_6be8878f475ac5b1a499b95ab2f7d301/EBOOT.PBP). Open the update in PPSSPP, and it'll offer to install it. You can also use "Install PSP firmware update" in Settings/Tools/PSP Firmware.
 
 ## Running it
@@ -30,7 +28,7 @@ The XMB is part of the PSP's firmware. If you're running 1.21 and have tried som
 
 Save states don't work while the XMB is running.
 
-NOTE: None of this will work on PPSSPP versions before 1.21, except late development builds before it.
+NOTE: None of this will work on PPSSPP versions before 2.0, except late development builds before it.
 
 ## File locations on the memory stick
 
@@ -55,7 +53,8 @@ The supoorted formats are:
 * MP3 
 * MP4 (AAC)
 * WAVE (LPCM)
-* WMA (only when activated)
+
+For cover arts to be visible in playlists, you need to embed a 600x600 JPEG onto them, using a program that supports ID3v2.
 
 ### Pictures
 
@@ -78,13 +77,13 @@ Possibly more directories work. Files must have dimensions lower or equal to 720
 
 * MP4 H.264 Baseline/Main with AAC audio
 * AVI MJPEG with μ-Law(mulaw) or LPCM audio
-* MP4 MPEG-4 Part 2 Simple Profile (Not tested!), AAC audio
 
 So not that many video will actually work.
 
 Thumbnails are JPEGs with filenames corresponding to video and with .THM extension instead of .JPG (e.g. output.mp4 - output.thm), dimensions 160x120.
 
 #### Encoding video
+##### AVI
 If you want to encode a video to **AVI** format with PPSSPP playback, use this ffmpeg command line:
 
 Encoding example by mavemvl with thumbnail:
@@ -96,7 +95,7 @@ Without:
 ```ffmpeg -i input.mp4 -c:v mjpeg -c:a pcm_s16le -s 480x272 output.avi```
 
 
-
+##### AVC
 If you want to encode video to **AVC** for playback in PPSSPP and on the PSP, use these ffmpeg command lines.
 
 
@@ -114,5 +113,4 @@ Tweaked by mavemvl, also generates a thumbnail:
 ### Themes
 You can customize your VSH with custom themes made by community.
 Simply put them in `/PSP/THEME/` and select them in the **Theme Settings** in the VSH.
-<div class="alert alert-warning">If you are running devbuild earlier than 4555, you <b>NEED</b> to create (yes, just to create) a folder <code>flash1/vsh/theme</code> in your firmware folder.</div>
-Because of the latest addition of CFW, CTF files may work because of the CXMB plugin. We do not say that it will 100% run smoothly.
+Oficially only PTF is supported. You can use plugins such as [ppsspp_simple_ctf_loader](https://github.com/Kethen/ppsspp_simple_ctf_loader/releases) to make CTF themes work. CXMB will not work even with CFW.

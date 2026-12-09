@@ -22,12 +22,12 @@ PPSSPP reads [command line arguments](/docs/reference/command-line) from the str
 
 The game to boot can be given either way:
 
-- As the intent's data URI, the way launchers normally do it. The arguments in the extra are added after it. Before PPSSPP 1.21, the extra was ignored when there was a data URI ([#18528]).
+- As the intent's data URI, the way launchers normally do it. The arguments in the extra are added after it. Before PPSSPP 2.0, the extra was ignored when there was a data URI ([#18528]).
 - Inside the extra itself, quoted if it has spaces: `--pause-menu-exit "/sdcard/PSP/GAME/My Game.iso"`.
 
 ## Returning to the frontend when the game ends
 
-`--pause-menu-exit` makes PPSSPP quit instead of going to its own menu when the game ends: from the pause menu's Exit, when the game quits by itself, or after a load error. Before PPSSPP 1.21, it only changed the pause menu's Exit ([#18456]).
+`--pause-menu-exit` makes PPSSPP quit instead of going to its own menu when the game ends: from the pause menu's Exit, when the game quits by itself, or after a load error. Before PPSSPP 2.0, it only changed the pause menu's Exit ([#18456]).
 
 A launcher configuration, in the style of Daijishou:
 
@@ -47,7 +47,7 @@ A launcher configuration, in the style of Daijishou:
 
 ## Getting a URI PPSSPP can open by itself
 
-A launch that doesn't pass access along (`adb`, scripts, a frontend's custom per-game command) needs a URI that PPSSPP already has access to: a game inside a folder you've opened in PPSSPP. To get one, open the game's info screen, tap the **...** menu, and choose **Copy deep link** (PPSSPP 1.21 and later). This copies a URI of this form:
+A launch that doesn't pass access along (`adb`, scripts, a frontend's custom per-game command) needs a URI that PPSSPP already has access to: a game inside a folder you've opened in PPSSPP. To get one, open the game's info screen, tap the **...** menu, and choose **Copy deep link** (PPSSPP 2.0 and later). This copies a URI of this form:
 
 ```
 content://com.android.externalstorage.documents/tree/primary%3APSP/document/primary%3APSP%2FRidge%20Racer.iso

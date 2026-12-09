@@ -13,6 +13,6 @@ Hopefully, the forums will slowly come back to life. Starting to see some small 
 
 Although nowadays, Discord and Reddit are really dominant in gaming communities in general, so maybe this won't work. But we'll see. On that note, the official PPSSPP reddit, long shut down, might be making a comeback in the future - if so there will be a separate announcement here.
 
-Stay tuned for that, and for the upcoming PPSSPP 1.21 announcement in late november. It's gonna be big.
+Stay tuned for that, and for the upcoming PPSSPP 2.0 announcement in late november. It's gonna be big.
 
 Go visit [the forums](https://forums.ppsspp.org)!

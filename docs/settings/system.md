@@ -108,7 +108,7 @@ Thus, saving and loading state is slower but safer.
 
 ### Ask to confirm on load
 
-From PPSSPP 1.21 (and current [development builds](/devbuilds)). If this is checked, PPSSPP asks before loading a savestate, so you don't lose progress by pressing the load key by mistake.
+From PPSSPP 2.0 (and current [development builds](/devbuilds)). If this is checked, PPSSPP asks before loading a savestate, so you don't lose progress by pressing the load key by mistake.
 
 ### Savestate slot count
 

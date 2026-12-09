@@ -54,11 +54,11 @@ This is used for local play on LAN or Wi-Fi. See [How to play](/docs/multiplayer
 
 ### Connect to adhoc server using UDP (ENet) instead of TCP
 
-From PPSSPP 1.21 (and current [development builds](/devbuilds)). Try switching between TCP and UDP if you suffer frequent ad hoc server disconnects. Some network environments favor TCP and some UDP.
+From PPSSPP 2.0 (and current [development builds](/devbuilds)). Try switching between TCP and UDP if you suffer frequent ad hoc server disconnects. Some network environments favor TCP and some UDP.
 
 ### Reliable datagram packet delivery on packet relay in UDP mode
 
-From PPSSPP 1.21 (and current [development builds](/devbuilds)). Only used in UDP mode. When disabled, packet loss on datagram ad hoc sockets will be exposed to the game's netcode. Keep this enabled if you don't know what that means.
+From PPSSPP 2.0 (and current [development builds](/devbuilds)). Only used in UDP mode. When disabled, packet loss on datagram ad hoc sockets will be exposed to the game's netcode. Keep this enabled if you don't know what that means.
 
 ## Infrastructure
 
@@ -80,7 +80,7 @@ This is used when playing ad hoc in the old [P2P (non-relay) mode](/docs/multipl
 
 ## Chat / Quick chat
 
-Configure multiplayer chat here. From PPSSPP 1.21 (and current [development builds](/devbuilds)), chat messages can also show timestamps.
+Configure multiplayer chat here. From PPSSPP 2.0 (and current [development builds](/devbuilds)), chat messages can also show timestamps.
 
 ## Miscellaneous
 
