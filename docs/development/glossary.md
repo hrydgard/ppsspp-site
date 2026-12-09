@@ -14,7 +14,7 @@ The PSP's secondary CPU. This one is never directly accessed by commercial games
 
 A small number of homebrew apps for the PSP make use of this processor to run their own code. This includes later versions of the N64 emulator Daedalus. Sony's PS1 emulator (POPS) also uses it, to play sound.
 
-From 1.21, PPSSPP emulates the Media Engine as a second CPU. PS1 EBOOTs always get it, since they now run through the firmware's own PS1 emulator (this needs an installed firmware, 6.00 to 6.61, or 3.95 and up for converted EBOOTs). For homebrew, it's off by default and can be turned on with the experimental "Enable ME emulation for homebrew" setting in Developer tools.
+From 2.0, PPSSPP emulates the Media Engine as a second CPU. PS1 EBOOTs always get it, since they now run through the firmware's own PS1 emulator (this needs an installed firmware, 6.00 to 6.61, or 3.95 and up for converted EBOOTs). For homebrew, it's off by default and can be turned on with the experimental "Enable ME emulation for homebrew" setting in Developer tools.
 
 ## CLUT
 

@@ -8,7 +8,7 @@ PPSSPP is a PSP emulator, which means that it can run games and other software t
 The PSP supports multiple types of software.
 The two most common are native PSP games on UMD discs and downloadable games, that are stored in the directory `PSP/GAME` on the "Memory Stick" (aka "memstick" or "ms").
 
-But there were also [UMD Video](/docs/reference/umd-video) discs, and PS1 games, packaged in an EBOOT format, that run in a proprietary emulator on the device. These will work from PPSSPP 1.21, if you have a firmware installed.
+But there were also [UMD Video](/docs/reference/umd-video) discs, and PS1 games, packaged in an EBOOT format, that run in a proprietary emulator on the device. These will work from PPSSPP 2.0, if you have a firmware installed.
 
 ## Installing PPSSPP
 

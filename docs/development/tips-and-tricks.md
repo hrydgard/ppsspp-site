@@ -136,7 +136,7 @@ python scripts\websocket-test.py 56244 gpu.stats.get 3
 where `56244` is the configured port, and `gpu.stats.get` is the command you want to test, and 3 is the number of seconds
 you want to wait for additional messages.
 
-From 1.21, there's also a Rust-based command line tool in `Tools/wsdbg`.
+From 2.0, there's also a Rust-based command line tool in `Tools/wsdbg`.
 
 ## Quick PSP testing setup in Windows Terminal
 

@@ -8,7 +8,7 @@ PPSSPP ships with some free replacement fonts, but a few games will look better 
 
 ## Getting them automatically
 
-From PPSSPP 1.21, you normally don't need to do anything. Almost every PSP game disc carries a firmware updater, and when you start a game, PPSSPP installs the firmware from it if you don't have one yet (or if the disc's is newer). The fonts come with it. Even if you've turned that off, PPSSPP still takes just the fonts from the disc when a game needs them.
+From PPSSPP 2.0, you normally don't need to do anything. Almost every PSP game disc carries a firmware updater, and when you start a game, PPSSPP installs the firmware from it if you don't have one yet (or if the disc's is newer). The fonts come with it. Even if you've turned that off, PPSSPP still takes just the fonts from the disc when a game needs them.
 
 You can also install a firmware yourself from an official PSP update file, in [Settings / Tools / PSP Firmware](/docs/settings/tools#psp-firmware). That screen also shows how many fonts you have. The firmware, fonts included, is stored in `/PSP/NAND/flash0` in your memstick directory.
 

@@ -46,7 +46,7 @@ The Windows port has its own interactive debugger. All builds also have the ImGu
 
 PPSSPP is a HLE ("high level emulation") emulator, it simulates the PSP OS as seen by the game rather than the full hardware. A program running on the PSP OS can send raw display lists to the graphics chips, but can't access the flash controller or the Media Engine directly, instead it has to go through libraries and the PSP OS kernel. We simply simulate these. This is a lot of work though, the PSP OS is large and has plenty of functionality so achieving 100% compatibility is difficult bordering on the impossible. We can get close though.
 
-From 1.21 (and current [development builds](/devbuilds)), some real firmware code does run, if a firmware is installed: PS1 EBOOTs run through the firmware's own PS1 emulator on an emulated Media Engine, the XMB can be booted, and some firmware libraries (like sceFont and sceMpeg) run directly instead of being simulated.
+From 2.0 (and current [development builds](/devbuilds)), some real firmware code does run, if a firmware is installed: PS1 EBOOTs run through the firmware's own PS1 emulator on an emulated Media Engine, the XMB can be booted, and some firmware libraries (like sceFont and sceMpeg) run directly instead of being simulated.
 
 ### Automated Test Suite
 

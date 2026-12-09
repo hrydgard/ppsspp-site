@@ -45,13 +45,13 @@ See [How to install DLC](/docs/getting-started/how-to-install-dlc).
 
 No. PPSSPP simulates the BIOS and the entire internal operating system, so PSP games run without any firmware files.
 
-Starting with PPSSPP 1.21 (and current [development builds](/devbuilds)), PPSSPP can optionally use real PSP firmware too. It's not needed for PSP games, but it gets you the [original system fonts](/docs/getting-started/using-original-fonts), and it's needed to [run the XMB](/docs/getting-started/how-to-run-the-xmb) (the PSP's main menu) and to run PS1 games. You don't need to dump it from a PSP: almost every game disc carries a firmware update, and PPSSPP installs it automatically when you start a game. You can also install one from an official PSP update file in [Settings / Tools / PSP Firmware](/docs/settings/tools#psp-firmware).
+Starting with PPSSPP 2.0 (and current [development builds](/devbuilds)), PPSSPP can optionally use real PSP firmware too. It's not needed for PSP games, but it gets you the [original system fonts](/docs/getting-started/using-original-fonts), and it's needed to [run the XMB](/docs/getting-started/how-to-run-the-xmb) (the PSP's main menu) and to run PS1 games. You don't need to dump it from a PSP: almost every game disc carries a firmware update, and PPSSPP installs it automatically when you start a game. You can also install one from an official PSP update file in [Settings / Tools / PSP Firmware](/docs/settings/tools#psp-firmware).
 
 <a name="gold"></a>
 
 ## Can PPSSPP play PS1/PS2/PS3/PS4/PS5/Vita games? Can it play PSX EBOOTs? Can it play GTA 5? Can I play my old PC games?
 
-No, with one exception: PS1 games in the PSP's EBOOT format (PlayStation Store downloads, and EBOOTs converted with tools like popstation) run through the PS1 emulator built into the PSP firmware, starting with PPSSPP 1.21 (and current [development builds](/devbuilds)). This needs an installed firmware (see above), and is still experimental. Plain PS1 disc images (BIN/CUE and similar) won't run.
+No, with one exception: PS1 games in the PSP's EBOOT format (PlayStation Store downloads, and EBOOTs converted with tools like popstation) run through the PS1 emulator built into the PSP firmware, starting with PPSSPP 2.0 (and current [development builds](/devbuilds)). This needs an installed firmware (see above), and is still experimental. Plain PS1 disc images (BIN/CUE and similar) won't run.
 
 ## Can I use my gamepad to control PPSSPP?
 
@@ -97,7 +97,7 @@ No, this is unfortunately not possible.
 
 ## Can PPSSPP play UMD video discs?
 
-Yes, finally - in 1.21, if you have a PSP firmware installed. [More information here](/docs/reference/umd-video).
+Yes, finally - in 2.0, if you have a PSP firmware installed. [More information here](/docs/reference/umd-video).
 
 ## Why are many of the graphics settings disabled?
 
@@ -111,7 +111,7 @@ The prerecorded video cutscenes on the PSP are of wildly varying quality, but th
 
 ## Can you get PPSSPP's menu to look like the real PSP?
 
-From PPSSPP 1.21 (and current [development builds](/devbuilds)), you can run the real thing, the "Cross media bar" (XMB), from an installed PSP firmware. See [How to run the XMB](/docs/getting-started/how-to-run-the-xmb).
+From PPSSPP 2.0 (and current [development builds](/devbuilds)), you can run the real thing, the "Cross media bar" (XMB), from an installed PSP firmware. See [How to run the XMB](/docs/getting-started/how-to-run-the-xmb).
 
 PPSSPP's own menu won't be made to look like it, though. The XMB design is Sony's, and it would be
 hard to use on touchscreens or with a mouse. PPSSPP tries to have the same UI everywhere for practical reasons.
@@ -252,7 +252,7 @@ This can be turned off inside the game itself, by going to "Options -> Display S
 
 ## Why can't I see the MSAA setting on my device?
 
-[MSAA](/docs/settings/graphics#antialiasing-msaa) is only supported when the Backend setting is set to Vulkan (or Metal, from 1.21). Also, the Vulkan driver on your device must be modern enough to support the `VK_KHR_depth_stencil_resolve` extension - if it doesn't, the setting won't show up.
+[MSAA](/docs/settings/graphics#antialiasing-msaa) is only supported when the Backend setting is set to Vulkan (or Metal, from 2.0). Also, the Vulkan driver on your device must be modern enough to support the `VK_KHR_depth_stencil_resolve` extension - if it doesn't, the setting won't show up.
 
 ## How can I remove the touch screen menu button on iOS?
 

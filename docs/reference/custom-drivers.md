@@ -2,7 +2,7 @@
 
 On modern versions of Android, it's possible to load alternative Vulkan drivers for certain Adreno and Mali GPUs using something called [libadrenotools](https://github.com/bylaws/libadrenotools). These can sometimes perform better and with less bugs than the drivers shipped with the device.
 
-This is supported from PPSSPP 1.17 and forward for Adreno. For Mali, it's supported from 1.21 and onwards.
+This is supported from PPSSPP 1.17 and forward for Adreno. For Mali, it's supported from 2.0 and onwards.
 
 Note that if your GPU isn't one of the supported GPUs, this option will simply not be visible.
 

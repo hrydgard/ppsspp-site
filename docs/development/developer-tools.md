@@ -32,11 +32,11 @@ Recompiles blocks of MIPS instructions into a specially designed "intermediate r
 
 This takes the output from the IR interpreter and recompiles into native code. Theoretically, and also in practice most of the time, this can generate better code and thus runs faster than the Dynarec (JIT). However, it's not as well tested.
 
-From 1.21, every native JIT works this way, so this option is gone and Dynarec (JIT) is the IR-based JIT.
+From 2.0, every native JIT works this way, so this option is gone and Dynarec (JIT) is the IR-based JIT.
 
 ### Enable ME emulation for homebrew
 
-From 1.21. Experimental, off by default. Emulates the PSP's second CPU, the [Media Engine](/docs/development/glossary#media-engine), for homebrew that runs its own code on it. PS1 games always get it, regardless of this setting.
+From 2.0. Experimental, off by default. Emulates the PSP's second CPU, the [Media Engine](/docs/development/glossary#media-engine), for homebrew that runs its own code on it. PS1 games always get it, regardless of this setting.
 
 ### JIT debug tools
 
