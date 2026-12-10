@@ -5,7 +5,7 @@ authors: hrydgard
 tags: [releases]
 ---
 
-The 2.0 release has gone well so far, but a few regressions snuck in as always, as it's impossible test everything (although I try!). These issues will be fixed in 2.0.1, along a few more minor things:
+The 2.0 release has gone well so far, but a few regressions and new features broken on certain platforms snuck in as always, as it's impossible test everything (although I try!). These issues will be fixed in 2.0.1, along a few more minor things:
 
 ## AYN Thor/Odin: Accidental dual screen detection
 
@@ -19,6 +19,10 @@ The UWP build can be run on Xbox. Unfortunately, when we changed to the IR-based
 
 iOS has been fully switched to a new Metal-based rendering backend. This one failed to take into account some features that can be missing on certain older iOS devices. A fix is coming in 2.0.1.
 
+## iOS: Overlay images not working
+
+These are only working on, well, all other platforms right now. Fix coming in 2.0.1.
+
 ## But when?
 
-2.0.1 is planned for early next week. Stay tuned!
+2.0.1 is planned for early next week, around December 14. Stay tuned!
