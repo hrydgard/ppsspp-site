@@ -1,11 +1,15 @@
 ---
 slug: known-issues-2.0
-title: Known 2.0 issues: UWP, old iOS, AYN Thor/Odin
+title: Known 2.0 issues: Performance, UWP, old iOS, AYN Thor/Odin
 authors: hrydgard
 tags: [releases]
 ---
 
 The 2.0 release has gone well so far, but a few regressions and new features broken on certain platforms snuck in as always, as it's impossible test everything (although I try!). These issues will be fixed in 2.0.1, along a few more minor things:
+
+## GPU performance with Vulkan
+
+Something slowed down some mobile GPUs a lot in Vulkan, in certain games. I'm chasing it down.
 
 ## AYN Thor/Odin: Accidental dual screen detection
 
