@@ -9,7 +9,7 @@ The 2.0 release has gone well so far, but a few regressions and new features bro
 
 ## GPU performance with Vulkan
 
-Something slowed down some mobile GPUs a lot in Vulkan, in certain games. I'm chasing it down.
+A few changes slowed down mid- and high range mobile GPUs a lot in Vulkan, in certain games. My initial performance regression tests only focused on very low-end devices, that were not affected as much. Found one major bug (we accidentally enabled centroid sampling everywhere instead of only when MSAA is enabled, and even so it's not that helpful), plus some things that got slower due to accuracy fixes. I'll fix as much as possible of this in the weekend before 2.0.1, there might be more improvements coming after that.
 
 ## AYN Thor/Odin: Accidental dual screen detection
 
@@ -26,6 +26,10 @@ iOS has been fully switched to a new Metal-based rendering backend. This one fai
 ## iOS: Overlay images not working
 
 These are only working on, well, all other platforms right now. Fix coming in 2.0.1.
+
+## PSX EBOOTs not launching from XMB
+
+This is being fixed.
 
 ## But when?
 
