@@ -216,6 +216,10 @@ video {
     .doc-contents {
         margin-left: var(--doc-sidebar-width);
     }
+
+    .doc-sidebar + .doc-contents {
+        padding-left: 36px;
+    }
 }
 
 
@@ -223,7 +227,8 @@ video {
 @media only screen and (min-width: 68em) {
     .doc-container {
         width: 100%;
-        max-width: 68em;
+        /* Leaves ~760px for the text next to the sidebar. Wider makes the lines too long. */
+        max-width: 66em;
     }
 
     .doc-sidebar {

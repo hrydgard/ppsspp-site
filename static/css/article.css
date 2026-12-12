@@ -1,3 +1,54 @@
+/* Reading typography for news posts, docs and Markdown pages. Keep this first in the file:
+   the more specific lists below (breadcrumb, tags, infos, ...) override it. */
+.doc-contents p,
+.doc-contents li {
+    font-size: 17px;
+    line-height: 1.65;
+}
+
+.doc-contents p {
+    padding-bottom: 0;
+    margin-bottom: 1.1em;
+}
+
+/* Lists with blank lines between the items. */
+.doc-contents li > p {
+    margin-bottom: .4em;
+}
+
+.doc-contents article > ul,
+.doc-contents article > ol,
+.doc-contents article > div > ul,
+.doc-contents article > div > ol {
+    margin-bottom: 1.1em;
+}
+
+.doc-contents h1,
+.doc-contents h2,
+.doc-contents h3,
+.doc-contents h4 {
+    line-height: 1.25;
+}
+
+.doc-contents h2:not(.h1-style),
+.doc-contents h3,
+.doc-contents h4 {
+    padding: 0;
+    margin: 1.5em 0 .5em;
+}
+
+/* Between posts in listings: more than between the sections of a post. */
+.article + .article {
+    margin-top: 3.5em;
+}
+
+/* Small enough to not push the lines of a paragraph apart. */
+.doc-contents :not(pre) > code {
+    font-size: 88%;
+    line-height: 1.3;
+    padding: .1em .35em;
+}
+
 /* Article / doc stuff */
 .feed-links {
     margin-top: 12px;
@@ -22,6 +73,10 @@ ul.article-infos {
 
 .article-infos li a {
     color: var(--color-text);
+}
+
+.article-infos b {
+    font-weight: normal;
 }
 
 /* Pagination */
@@ -199,10 +254,16 @@ ul.tag-list {
 }
 
 /* Navigation links on sidebar */
+.doc-sidebar li {
+    line-height: 1.4;
+    padding-bottom: 6px;
+}
+
 .doc-sidebar a {
     float: none;
     display: block;
-    color: var(--color-text);
+    font-size: 14px;
+    color: var(--color-text-muted);
 }
 
 .doc-sidebar a.selected {
@@ -261,9 +322,9 @@ a.nav-tree-item.selected {
     padding: 0px 20px 10px;
 }
 
-.toc h2 {
-    /* small-headers combined with center-vertical */
-    font-size: 16pt;
+.doc-contents .toc h2 {
+    font-size: 1rem;
+    margin: .8em 0 .3em;
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -271,6 +332,11 @@ a.nav-tree-item.selected {
 
 .toc ul {
     list-style: none;
+}
+
+.doc-contents .toc li {
+    font-size: 15px;
+    line-height: 1.5;
 }
 
 .toc > ul {

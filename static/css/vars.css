@@ -38,6 +38,10 @@ html[data-theme='dark'] {
     --hero-color: #fff;
     --hero-light: #e9f1f1;
 
+    /* Body text is a bit dimmer than headings, near-white on dark is tiring to read. */
+    --color-text: #d5d8dc;
+    --color-text-muted: #a3a9b1;
+
     --background-surface-color: var(--color-gray-800);
     --shadow-color: var(--color-gray-1000);
     --default-border-color: var(--color-gray-700);
@@ -80,6 +84,9 @@ html[data-theme='light'] {
     --hero-background-color: #d0def2;
     --hero-color: #000;
     --hero-light: #52719c;
+
+    --color-text: var(--color-gray-100);
+    --color-text-muted: var(--color-gray-300);
 
     --background-surface-color: var(--color-gray-700);
     --shadow-color: var(--color-gray-300);
@@ -156,7 +163,7 @@ html[data-theme='light'] {
     --color-contents-background: var(--color-gray-900);
     --color-card-background: var(--background-surface-color);
 
-    --color-text: var(--color-gray-100);
+    --color-heading: var(--color-gray-100);
     --color-text-inverse: var(--color-gray-900);
 
     --color-a: var(--color-primary);
@@ -175,7 +182,7 @@ html[data-theme='light'] {
 
     /* Other UI properties */
     --button-border-width: 2px;
-    --button-font-weight: bold;
+    --button-font-weight: 600; /* Segoe UI Bold is too heavy on the buttons. */
     --button-padding-horizontal: 1rem;
     --button-padding-vertical: .8rem;
     --button-transition-duration: var(--transition-fast);

@@ -7,6 +7,11 @@
   text-align: left;
 }
 
+/* The banner is dark in both themes, so don't use the theme's heading color. */
+.hero-banner :is(h1, h2, h3, h4) {
+  color: inherit;
+}
+
 img.hero-bg {
   position: absolute;
   top: 0;

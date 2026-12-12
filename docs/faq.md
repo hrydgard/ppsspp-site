@@ -128,10 +128,6 @@ PPSSPP Windows for ARM64 is a native build of PPSSPP for these devices, enabling
 
 Usually, git builds are pretty stable and include all the recent fixes, but sometimes they have bugs that haven't been fixed yet and weren't there in the last stable version. So it's up to you. Beware that save states saved in dev builds may not be compatible with the stable builds, see [Updating PPSSPP](/docs/reference/how-to-update#save-data-compatiblity).
 
-## Save states seem slower in 1.12+. What can I do?
-
-Disabling [save state backups](/docs/settings/system#savestate-slot-backups) will make save/load faster, but also disables save/load undo.
-
 ## Pressing Rewind says "No rewind save states available". How do I use it?
 
 Rewind is off by default. Turn it on by setting *Rewind Snapshot Interval* in *Settings > System*. See [Rewind](/docs/reference/rewind) for how it works.
