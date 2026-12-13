@@ -241,6 +241,24 @@ The different levels just represents a series of checks we add to identify this 
 
 For more details, see [The Bloom Problem](/docs/troubleshooting/the-bloom-problem).
 
+## 3D projection hacks
+
+These change how the game projects its 3D world onto the screen. They are available from PPSSPP 2.0.1 (and current [development builds](/devbuilds)), on all rendering backends. 2D graphics like the HUD are usually left alone.
+
+To compare with the game's original view, hold the PSP Screen button. Outside the VR build it has no default key, so map it in the control settings first.
+
+### Field of view scale
+
+Widens or narrows the 3D view, from 50% to 200% of the game's own field of view. A wider view can make games like Monster Hunter, or first person games, more comfortable to play on a big screen.
+
+The game itself still decides what to draw, and skips whatever it thinks is off screen. So in a wider view, objects near the edges may pop in late, and parts of the scenery may be missing at the sides.
+
+People used to get this effect by turning on the "VR camera" developer setting. That setting is gone, and in the VR build, the field of view setting has moved here too.
+
+### Aspect ratio
+
+Widens or narrows the 3D view horizontally only, as a multiple of the PSP's 480:272 shape. For a proper widescreen picture, set the aspect ratio in "Display layout & effects" to the same value, so the wider view gets stretched back to the right proportions instead of looking squeezed.
+
 ## Overlay Information
 
 ### Show FPS Counter
