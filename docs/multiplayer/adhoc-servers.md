@@ -6,6 +6,8 @@ position: 3
 
 For more information about ad hoc play, see [How to play ad hoc multiplayer](/docs/multiplayer/how-to-play). To run your own server, see [Setting up relay servers](/docs/multiplayer/setting-up-relay-servers).
 
+To see which servers are up right now, how many people are playing on them, and their uptime, see the [ad hoc server status page](https://report.ppsspp.org/adhoc).
+
 ## Online servers
 
 <div class="alert alert-warning">IMPORTANT: To be included on our list, you must follow these rules:

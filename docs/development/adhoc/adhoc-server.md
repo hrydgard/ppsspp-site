@@ -160,5 +160,8 @@ Two formats are shown in PPSSPP's server browser.
 </prometheus>
 ```
 
+The [ad hoc server status page](https://report.ppsspp.org/adhoc) checks every listed relay server every 15 minutes, and shows
+players from their status files.
+
 See also [Ad hoc live server status](/docs/multiplayer/adhoc-server-status) and
 [Setting up relay servers](/docs/multiplayer/setting-up-relay-servers).

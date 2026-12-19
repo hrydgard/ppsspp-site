@@ -21,7 +21,7 @@ See the [Multiplayer quickstart](/docs/multiplayer/quickstart) page for instruct
 
 ## Server list
 
-See [Ad hoc servers](/docs/multiplayer/adhoc-servers).
+See [Ad hoc servers](/docs/multiplayer/adhoc-servers). The [server status page](https://report.ppsspp.org/adhoc) shows which ones are up and how many players they have.
 
 ## Server-provided packet relay
 

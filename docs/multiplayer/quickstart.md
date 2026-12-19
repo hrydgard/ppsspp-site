@@ -24,7 +24,7 @@ In Settings / Networking, under `Ad Hoc multiplayer`, set up a "Nickname" and ch
 
 Do that on all the participating devices, choosing the same server, then you should simply be able to create and/or join an ad-hoc game room as normal in the game you are playing, if the server you chose supports the "Relay" protocol (most listed ones do). There might already be other people playing, too - join them!
 
-The server list is available directly in the app, but you can also browse it here: [Ad hoc server list](/docs/multiplayer/adhoc-servers/)
+The server list is available directly in the app, but you can also browse it here: [Ad hoc server list](/docs/multiplayer/adhoc-servers/). To pick a server that is up and has players, check the [server status page](https://report.ppsspp.org/adhoc).
 
 ## Getting started with infrastructure
 
