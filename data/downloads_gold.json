@@ -323,6 +323,24 @@
       ]
     },
     {
+      "name": "2_0_2",
+      "is_dir": true,
+      "children": [
+        {
+          "name": "PPSSPPWindowsGold.zip",
+          "is_dir": false
+        },
+        {
+          "name": "PPSSPPGold_macOS.dmg",
+          "is_dir": false
+        },
+        {
+          "name": "PPSSPPGoldSetup.exe",
+          "is_dir": false
+        }
+      ]
+    },
+    {
       "name": "1_18_1",
       "is_dir": true,
       "children": [
