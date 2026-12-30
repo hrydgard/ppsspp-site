@@ -71,21 +71,55 @@ The workaround for the above bug eventually led to this one - UFC 2010 does the 
 
 ### Color mask not applied
 
-The color mask controls which channels of a color attachment are written. It's possible to write to only the depth buffer while still having both a color buffer and a depth buffer bound by setting the color mask to 0. Unfortunately, on Adreno 500, this does not produce the expected results.
+The color mask controls which channels of a color attachment are written. It's possible to write to only the depth buffer while still having both a color buffer and a depth buffer bound by setting the color mask to 0. Unfortunately, on older Adreno drivers, this does not produce the expected results.
 
-It's unclear what exactly happens but it's clear that it doesn't work properly. See PPSSPP issue [#10421].
+It's unclear what exactly happens but it's clear that it doesn't work properly. See PPSSPP issue [#10421](https://github.com/hrydgard/ppsspp/issues/10421).
+
+What looks like the same bug also hits draws that do write color: see [the next section](#unblended-draws-turn-blocks-black-where-they-fail-the-depth-test).
 
 #### Workaround
 
-Simply enable alpha blending if you haven't already, and set pColorBlendState->pAttachments[i].colorBlendOp (and alphaBlendOp if desired) to src=VK_BLEND_FACTOR_ZERO, dst=VK_BLEND_FACTOR_ONE.
+Simply enable alpha blending if you haven't already, and set `srcColorBlendFactor` to `VK_BLEND_FACTOR_ZERO` and `dstColorBlendFactor` to `VK_BLEND_FACTOR_ONE` (and the same for alpha if desired) in `pColorBlendState->pAttachments[i]`.
 
 #### Affected hardware
 
-Adreno 5xx generation, all drivers. No fix.
+* Adreno 5xx generation, all drivers. No fix.
+* Adreno 6xx with drivers before 512.490 (0x801EA000).
 
 #### Checking for affected hardware and/or drivers
 
-if (deviceProps.deviceID >= 0x05000000 && deviceProps.deviceID < 0x06000000)
+```cpp
+if (deviceProps.driverVersion < 0x801EA000 || deviceProps.deviceID < 0x06000000) {
+    // Affected by bug
+}
+```
+
+### Unblended draws turn blocks black where they fail the depth test
+
+If a draw with blending off comes after draws with blending on in the same render pass, whole blocks of pixels where it
+fails the depth test can turn black. They should keep the color they had. The depth buffer is still right afterwards,
+only the color is wrong.
+
+This happens with a normal color write mask, but the affected drivers are the same as for the color mask bug above, and
+so is the cure, so it's probably the same bug. A guess at the cause: since the draw is opaque, the GPU doesn't bother
+to fetch the old color of a block, and then writes the block back even if every pixel in it failed the depth test.
+That doesn't explain why there has to be a blended draw first, though.
+
+Seen in PPSSPP in M.A.C.H. Modified Air Combat Heroes, which got black squares on the water. It draws the water with
+blending, and then mirrored road signs below the surface, without blending, that the water should hide.
+
+#### Workaround
+
+Once something has been drawn with blending in the render pass, enable blending for the unblended draws too, with
+factors that change nothing: `VK_BLEND_FACTOR_ONE` for the source and `VK_BLEND_FACTOR_ZERO` for the destination.
+
+#### Affected hardware
+
+* Adreno 506, Vulkan 1.0.20 (Redmi Note 4). In the scene we tested, only at one of the resolutions.
+* Adreno 630, driver 512.415 (Pocophone F1), at every resolution.
+
+Not affected: Adreno 615 with driver 512.490 (Pixel 3a), and Adreno 840. So the check for the color mask bug above
+works for this too.
 
 ### Dual-source blending broken
 
@@ -311,6 +345,36 @@ before the clear only writes color. It's also faster on tilers. PPSSPP now alway
 
 Qualcomm Adreno 506, Vulkan 1.0.20 (driver build from December 2016, Android 7, Redmi Note 4). Unknown whether later
 drivers or other Adreno 5xx are affected.
+
+### Broken pipelines when compiling on several threads
+
+Vulkan allows creating shader modules and pipelines on several threads at once, but we've found two drivers where
+that goes wrong:
+
+* **PowerVR Rogue:** Crashes in the driver's shader compiler (`BILParseStream` in `libufwriter.so`), or gives garbage
+  colors. The compiler hands out its internal IDs from a global counter that isn't locked, so two threads can get the
+  same ones, which probably explains it.
+* **Adreno 615, driver 512.490:** Now and then some pipelines come out broken, though `vkCreateGraphicsPipelines`
+  returns `VK_SUCCESS`. Draws go missing, or lose their blending or textures, and different ones each time.
+
+On the Adreno, 23 of 420 cold starts that created 35 pipelines on 8 threads gave a wrong image. We haven't found the
+cause. Not passing a `VkPipelineCache` made it much rarer (1 of 220), but probably only because each compile then takes
+longer, which changes the timing. Giving each thread its own cache didn't help.
+We've only seen it in automated tests that start from nothing over and over, and have no reports from players that
+sound like it.
+
+#### Workaround
+
+Hold a lock around both `vkCreateShaderModule` and `vkCreateGraphicsPipelines`. On PowerVR, a lock around only the
+pipelines isn't enough. The price is that pipelines take longer to be ready: on the Adreno, 35 of them took about
+760 ms instead of 150.
+
+#### Affected hardware
+
+* PowerVR GE8320 (driver 1.13) and BXM-8-256 (driver 1.15). Crash reports come from several other Rogue GPUs as well.
+* Adreno 615, driver 512.490 (Pixel 3a). Later 6xx drivers haven't been checked.
+
+An Adreno 630 with the older driver 512.415 didn't fail in 322 tries.
 
 ## OpenGL ES bugs
 
