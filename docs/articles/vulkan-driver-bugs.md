@@ -379,7 +379,42 @@ pipelines isn't enough. The price is that pipelines take longer to be ready: on 
 * Adreno 615, driver 512.490 (Pixel 3a). Other 6xx drivers from around then may have it too, we haven't checked them.
 
 Not affected: Adreno 630 with the older driver 512.415, and Adreno 840 with the much newer 512.842. Those drivers keep
-the values on the stack.
+the values on the stack. 512.415 has a different problem with several threads, though, see the next section.
+
+### Crash when several threads share a pipeline cache
+
+Several threads are allowed to pass the same `VkPipelineCache` to `vkCreateGraphicsPipelines` at once. The driver is
+supposed to do the locking (unless the cache was created with
+`VK_PIPELINE_CACHE_CREATE_EXTERNALLY_SYNCHRONIZED_BIT`), but some old Adreno drivers don't, and now and then
+`vkCreateGraphicsPipelines` crashes on a null pointer.
+
+The cache has an entry for each shader (looked up by a checksum of its SPIR-V) and one for each linked pair of shaders.
+To add an entry, driver 512.415 first marks a slot as used, and then fills in the pointer to the data. A thread that
+looks for the same shader in between finds the entry, and reads through a pointer that isn't there yet. So it takes two
+pipelines that share a shader, compiled at the same time, which is common when a game starts.
+
+It's rare: we saw it a handful of times in several hundred cold starts. To check the cause, we patched the driver in
+memory to wait 2 ms between the two steps. Then 10 of 20 cold starts crashed, all at the same instruction. With the
+wait before the first step instead, or without a cache, or with a lock around the pipeline creation, none of 20 did.
+
+#### Workaround
+
+Don't let two threads use the same `VkPipelineCache` at the same time. PPSSPP keeps a few caches, and each compile takes
+one that's free, preferably one that already has its shaders. With the 2 ms wait in the driver, none of 15 cold
+starts crashed that way, and 4 of 15 did with a shared cache.
+
+This costs very little, about 3% more compile time in total on the Adreno 630, and the pipelines are ready just as soon.
+Creating the pipelines without a cache also avoids the crash, but took about 50% more compile time.
+
+#### Affected hardware
+
+Adreno 630, driver 512.415 (Pocophone F1).
+
+Adreno 506 with the driver from December 2016 (Redmi Note 4) is missing the same lock, but didn't crash, even with the
+wait added.
+
+Not affected: Adreno 615, driver 512.490 (Pixel 3a), which locks the cache. PPSSPP uses the workaround on all of
+Qualcomm's drivers before 512.490, since we don't know which other versions have the bug.
 
 ## OpenGL ES bugs
 
