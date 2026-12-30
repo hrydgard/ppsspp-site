@@ -346,7 +346,7 @@ before the clear only writes color. It's also faster on tilers. PPSSPP now alway
 Qualcomm Adreno 506, Vulkan 1.0.20 (driver build from December 2016, Android 7, Redmi Note 4). Unknown whether later
 drivers or other Adreno 5xx are affected.
 
-### Broken pipelines when compiling on several threads
+### Broken pipelines when creating them on several threads
 
 Vulkan allows creating shader modules and pipelines on several threads at once, but we've found two drivers where
 that goes wrong:
@@ -355,11 +355,15 @@ that goes wrong:
   colors. The compiler hands out its internal IDs from a global counter that isn't locked, so two threads can get the
   same ones, which probably explains it.
 * **Adreno 615, driver 512.490:** Now and then some pipelines come out broken, though `vkCreateGraphicsPipelines`
-  returns `VK_SUCCESS`. Draws go missing, or lose their blending or textures, and different ones each time.
+  returns `VK_SUCCESS`. Draws go missing, or lose their blending or textures, and different ones each time. After
+  compiling the shaders, the driver collects the pipeline's register values (blending, color outputs, shader inputs)
+  in a static array, without a lock, and then copies them to the pipeline. Two threads doing that at once can get each
+  other's values.
 
-On the Adreno, 23 of 420 cold starts that created 35 pipelines on 8 threads gave a wrong image. We haven't found the
-cause. Not passing a `VkPipelineCache` made it much rarer (1 of 220), but probably only because each compile then takes
-longer, which changes the timing. Giving each thread its own cache didn't help.
+On the Adreno, 23 of 420 cold starts that created 35 pipelines on 8 threads gave a wrong image. To check the cause, we
+patched the driver in memory to put a lock around only the function with the static array: no failures in 172 runs,
+against 10 in 172 with the same patch and no lock. Not passing a `VkPipelineCache` made it much rarer (1 of 220), but
+probably only because it changes the timing. Giving each thread its own cache didn't help.
 We've only seen it in automated tests that start from nothing over and over, and have no reports from players that
 sound like it.
 
@@ -372,9 +376,10 @@ pipelines isn't enough. The price is that pipelines take longer to be ready: on 
 #### Affected hardware
 
 * PowerVR GE8320 (driver 1.13) and BXM-8-256 (driver 1.15). Crash reports come from several other Rogue GPUs as well.
-* Adreno 615, driver 512.490 (Pixel 3a). Later 6xx drivers haven't been checked.
+* Adreno 615, driver 512.490 (Pixel 3a). Other 6xx drivers from around then may have it too, we haven't checked them.
 
-An Adreno 630 with the older driver 512.415 didn't fail in 322 tries.
+Not affected: Adreno 630 with the older driver 512.415, and Adreno 840 with the much newer 512.842. Those drivers keep
+the values on the stack.
 
 ## OpenGL ES bugs
 
